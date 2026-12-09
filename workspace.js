@@ -100,6 +100,7 @@ function initializePage() {
   refreshPlanNumbers();
   renderCourseNav();
   renderPlannedItems();
+  document.querySelector("#courseTotal").textContent = String(courses.length).padStart(2, "0");
   void renderFiles();
   if (!planLoadFailed && !coursesLoadFailed) setWorkspaceSaved("All changes saved");
 }
@@ -122,6 +123,7 @@ function refreshCourses() {
   populateCourseSelect(planSubject.value);
   refreshPlanNumbers();
   renderCourseNav();
+  document.querySelector("#courseTotal").textContent = String(courses.length).padStart(2, "0");
   plannedItems = loadPlannedItems();
   renderPlannedItems();
 }
@@ -286,6 +288,12 @@ function isItemComplete(item, progress) {
   return Boolean(progress[item.subjectId]?.[item.kind]?.[itemId]);
 }
 
+function getItemName(item, progress) {
+  const itemId = `item-${String(item.number).padStart(2, "0")}`;
+  const namesKey = item.kind === "sections" ? "sectionNames" : "lectureNames";
+  return progress[item.subjectId]?.[namesKey]?.[itemId] ?? "";
+}
+
 function renderPlannedItems() {
   const progress = readProgressForPlan();
   const fragment = document.createDocumentFragment();
@@ -314,7 +322,8 @@ function renderPlannedItems() {
       );
       const copy = makeElement("span", "planned-copy");
       copy.append(
-        makeElement("span", "planned-title", `${item.kind === "sections" ? "Section" : "Lecture"} ${String(item.number).padStart(2, "0")}`),
+        makeElement("span", "planned-title", getItemName(item, progress)
+          || `${item.kind === "sections" ? "Section" : "Lecture"} ${String(item.number).padStart(2, "0")}`),
         makeElement("span", "planned-details", subject.name),
       );
       const remove = makeElement("button", "remove-plan-item", "×");

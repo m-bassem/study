@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6fb">
+    <meta name="description" content="Plan today's study session, track selected course items, and keep study files together.">
+    <title>Today's Workspace — Studyboard</title>
+    <link rel="stylesheet" href="study-tracker.css">
+    <script defer src="studyboard-shell.js"></script>
+    <script type="module" src="workspace.js"></script>
+  </head>
+  <body>
+    <div class="app-shell" id="appShell">
+      <aside class="sidebar" id="sidebarPanel">
+        <a class="brand" href="study-tracker.html" aria-label="Studyboard home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <rect x="3" y="3" width="34" height="34" rx="12" fill="currentColor"/>
+              <path d="m12 20 5 5 11-12" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span><strong>studyboard</strong><small>PERSONAL COURSE TRACKER</small></span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Main navigation">
+          <a class="sidebar-nav-link" href="study-tracker.html"><span aria-hidden="true">▦</span>My Studies</a>
+          <a class="sidebar-nav-link is-current" href="workspace.html" aria-current="page"><span aria-hidden="true">✦</span>Today's Workspace</a>
+        </nav>
+
+        <div class="nav-heading">
+          <span>YOUR COURSES</span>
+          <span class="course-total">06</span>
+        </div>
+        <label class="search-box">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
+          <input id="courseSearch" type="search" placeholder="Find a course" aria-label="Search courses" autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+        <nav class="course-nav" id="courseNav" aria-label="Courses"></nav>
+
+        <div class="sidebar-note">
+          <span class="note-icon" aria-hidden="true">✦</span>
+          <p><strong>Small steps count.</strong><br>Pick up right where you left off.</p>
+        </div>
+        <div class="sidebar-footer">
+          <span class="local-indicator" aria-hidden="true"></span>
+          <span>Progress stays on this device</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="menu-toggle" id="menuToggle" type="button" aria-controls="sidebarPanel" aria-expanded="false" aria-label="Show navigation menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="breadcrumb"><span>WORKSPACE</span><span class="breadcrumb-slash">/</span><strong>TODAY'S PLAN</strong></div>
+          <div class="topbar-actions">
+            <p class="save-status" id="workspaceSaved" role="status" aria-live="polite">
+              <span class="save-dot" aria-hidden="true"></span>
+              <span id="workspaceSavedText">Loading workspace…</span>
+            </p>
+          </div>
+        </header>
+
+        <section class="page-intro" aria-labelledby="pageTitle">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span>FOCUS ON WHAT MATTERS</p>
+            <h1 id="pageTitle">Today's study<br><span>workspace.</span></h1>
+            <p class="intro-copy">Gather the files and course items for this study session. Check an item here to update your course progress too.</p>
+          </div>
+          <div class="intro-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="art-core"><span>✦</span></div>
+            <span class="art-spark spark-one">✳</span>
+            <span class="art-spark spark-two">✦</span>
+            <span class="art-spark spark-three">·</span>
+          </div>
+        </section>
+
+        <section class="overview-grid workspace-overview" aria-label="Today's workspace overview">
+          <article class="overview-card">
+            <span class="overview-icon icon-courses" aria-hidden="true">▤</span>
+            <div><p>PLANNED ITEMS</p><strong id="plannedTotal">0</strong></div>
+            <span class="overview-caption">in today's session</span>
+          </article>
+          <article class="overview-card">
+            <span class="overview-icon icon-sections" aria-hidden="true">✓</span>
+            <div><p>COMPLETED</p><strong id="plannedCompleted">0</strong></div>
+            <span class="overview-caption">synced with your courses</span>
+          </article>
+          <article class="overview-card">
+            <span class="overview-icon icon-lectures" aria-hidden="true">▧</span>
+            <div><p>STUDY FILES</p><strong id="fileTotal">0</strong></div>
+            <span class="overview-caption">saved in this browser</span>
+          </article>
+          <article class="overview-card overview-progress">
+            <span class="overview-icon icon-progress" aria-hidden="true">◷</span>
+            <div><p>SESSION DATE</p><strong id="sessionDate">Today</strong></div>
+            <span class="overview-caption">make it count</span>
+          </article>
+        </section>
+
+        <div class="workspace-layout">
+          <section class="workspace-card" aria-labelledby="planHeading">
+            <div class="workspace-card-heading">
+              <div>
+                <h2 id="planHeading">Today's study plan</h2>
+                <p>Add the sections and lectures you want to focus on today.</p>
+              </div>
+              <span class="workspace-date" id="planDate">TODAY</span>
+            </div>
+
+            <form class="plan-form" id="planForm">
+              <label class="form-field">
+                <span>Course</span>
+                <select class="select-control" id="planSubject" required></select>
+              </label>
+              <label class="form-field">
+                <span>Study item</span>
+                <select class="select-control" id="planKind">
+                  <option value="sections">Section</option>
+                  <option value="lectures">Lecture</option>
+                </select>
+              </label>
+              <label class="form-field">
+                <span>Number</span>
+                <select class="select-control" id="planNumber"></select>
+              </label>
+              <button class="workspace-button" type="submit">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+                Add item
+              </button>
+            </form>
+            <p class="plan-status" id="planStatus" role="status" aria-live="polite"></p>
+            <ul class="planned-list" id="plannedList" aria-label="Planned study items"></ul>
+          </section>
+
+          <div class="workspace-column">
+            <section class="workspace-card" aria-labelledby="filesHeading">
+              <div class="workspace-card-heading">
+                <div>
+                  <h2 id="filesHeading">Study materials</h2>
+                  <p>Keep the files you need for this session close by.</p>
+                </div>
+              </div>
+              <div class="file-dropzone" id="fileDropzone">
+                <div>
+                  <span class="file-drop-icon" aria-hidden="true">↑</span>
+                  <p>Drop files here, or choose them from your device.</p>
+                  <input class="file-picker" id="filePicker" type="file" multiple aria-label="Choose study files">
+                  <label class="file-picker-trigger" for="filePicker">Choose files</label>
+                </div>
+              </div>
+              <p class="file-status" id="fileStatus" role="status" aria-live="polite"></p>
+              <ul class="file-list" id="fileList" aria-label="Study files"></ul>
+              <p class="workspace-privacy">Files and today's plan stay in this browser on this device.</p>
+            </section>
+          </div>
+        </div>
+
+        <footer class="main-footer">
+          <span>STUDYBOARD <span class="footer-divider">·</span> YOUR PROGRESS, YOUR PACE</span>
+          <span>Saved privately in this browser</span>
+        </footer>
+      </main>
+    </div>
+    <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation menu" hidden></button>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

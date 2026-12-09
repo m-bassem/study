@@ -1,195 +1,208 @@
 <!doctype html>
 <html lang="en">
-  <head>
+
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5f6fb">
     <meta name="description" content="A simple, persistent tracker for your courses, sections, and lectures.">
-    <title>Studyboard — Course Tracker</title>
+    <title>Final's Nights</title>
     <link rel="stylesheet" href="study-tracker.css">
     <script defer src="studyboard-shell.js"></script>
     <script type="module" src="study-tracker.js"></script>
-  </head>
-  <body>
+</head>
+
+<body>
     <div class="app-shell" id="appShell">
-      <aside class="sidebar" id="sidebarPanel">
-        <a class="brand" href="study-tracker.html" aria-label="Studyboard home">
-          <span class="brand-mark" aria-hidden="true">
+        <aside class="sidebar" id="sidebarPanel">
+            <a class="brand" href="study-tracker.html" aria-label="Studyboard home">
+                <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 40 40" fill="none">
               <rect x="3" y="3" width="34" height="34" rx="12" fill="currentColor"/>
               <path d="m12 20 5 5 11-12" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </span>
-          <span><strong>studyboard</strong><small>PERSONAL COURSE TRACKER</small></span>
-        </a>
+                <span><strong>Final's Nights</strong><small> PERSONAL COURSE TRACKER </small></span>
+            </a>
 
-        <nav class="primary-nav" aria-label="Main navigation">
-          <a class="sidebar-nav-link is-current" href="study-tracker.html" aria-current="page"><span aria-hidden="true">▦</span>My Studies</a>
-          <a class="sidebar-nav-link" href="workspace.html"><span aria-hidden="true">✦</span>Today's Workspace</a>
-        </nav>
+            <nav class="primary-nav" aria-label="Main navigation">
+                <a class="sidebar-nav-link is-current" href="study-tracker.html" aria-current="page"><span aria-hidden="true"></span> My Courses </a>
+                <a class="sidebar-nav-link" href="workspace.html"><span aria-hidden="true">✦</span> This Night's Workspace </a>
+            </nav>
 
-        <div class="nav-heading">
-          <span>YOUR COURSES</span>
-          <span class="course-total" id="courseTotal">06</span>
-        </div>
-        <label class="search-box">
+            <div class="nav-heading">
+                <span> My Courses </span>
+                <span class="course-total" id="courseTotal">06</span>
+            </div>
+            <label class="search-box">
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
           <input id="courseSearch" type="search" placeholder="Find a course" aria-label="Search courses" autocomplete="off">
           <kbd>/</kbd>
         </label>
-        <nav class="course-nav" id="courseNav" aria-label="Courses"></nav>
+            <nav class="course-nav" id="courseNav" aria-label="Courses"></nav>
 
-        <div class="sidebar-note">
-          <span class="note-icon" aria-hidden="true">✦</span>
-          <p><strong>Small steps count.</strong><br>Pick up right where you left off.</p>
-        </div>
-        <div class="sidebar-footer">
-          <span class="local-indicator" aria-hidden="true"></span>
-          <span>Progress stays on this device</span>
-        </div>
-      </aside>
+            <div class="sidebar-note">
+                <span class="note-icon" aria-hidden="true">✦</span>
+                <p><strong>Small steps count.</strong><br>Pick up right where you left off.</p>
+            </div>
+            <div class="sidebar-footer">
+                <span class="local-indicator" aria-hidden="true"></span>
+                <span>Progress stays on this device</span>
+            </div>
+        </aside>
 
-      <main class="main-content">
-        <header class="topbar">
-          <button class="menu-toggle" id="menuToggle" type="button" aria-controls="sidebarPanel" aria-expanded="false" aria-label="Show navigation menu">
+        <main class="main-content">
+            <header class="topbar">
+                <button class="menu-toggle" id="menuToggle" type="button" aria-controls="sidebarPanel" aria-expanded="false" aria-label="Show navigation menu">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
-          <div class="breadcrumb"><span>WORKSPACE</span><span class="breadcrumb-slash">/</span><strong>MY STUDIES</strong></div>
-          <div class="topbar-actions">
-            <p class="save-status" id="saveStatus" role="status" aria-live="polite">
-              <span class="save-dot" aria-hidden="true"></span>
-              <span id="saveStatusText">Loading progress…</span>
-            </p>
-            <button class="add-course-button" id="addCourseButton" type="button">
+                <div class="breadcrumb"><span>WORKSPACE</span><span class="breadcrumb-slash">/</span><strong>MY COURSES</strong></div>
+                <div class="topbar-actions">
+                    <p class="save-status" id="saveStatus" role="status" aria-live="polite">
+                        <span class="save-dot" aria-hidden="true"></span>
+                        <span id="saveStatusText">Loading progress…</span>
+                    </p>
+                    <button class="add-course-button" id="addCourseButton" type="button">
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
               Add course
             </button>
-            <button class="reset-button" id="resetProgress" type="button">Reset progress</button>
-          </div>
-        </header>
+                    <button class="reset-button" id="resetProgress" type="button">Reset progress</button>
+                </div>
+            </header>
 
-        <section class="page-intro" aria-labelledby="pageTitle">
-          <div>
-            <p class="eyebrow"><span class="eyebrow-line"></span>YOUR SEMESTER, ORGANIZED</p>
-            <h1 id="pageTitle">Make progress,<br><span>one session at a time.</span></h1>
-            <p class="intro-copy">Keep every course on track. Your completed sections and lectures save automatically.</p>
-          </div>
-          <div class="intro-art" aria-hidden="true">
-            <div class="art-orbit orbit-one"></div>
-            <div class="art-orbit orbit-two"></div>
-            <div class="art-core"><span>✦</span></div>
-            <span class="art-spark spark-one">✳</span>
-            <span class="art-spark spark-two">✦</span>
-            <span class="art-spark spark-three">·</span>
-          </div>
-        </section>
+            <section class="page-intro" aria-labelledby="pageTitle">
+                <div>
+                    <p class="eyebrow"><span class="eyebrow-line"></span>YOUR NIGHTS , ORGANIZED</p>
+                    <h1 id="pageTitle">Make progress,<br><span>one session at a night.</span></h1>
+                    <p class="intro-copy">Keep every course on track. Your completed sections and lectures save automatically.</p>
+                </div>
+                <div class="intro-art" aria-hidden="true">
+                    <div class="art-orbit orbit-one"></div>
+                    <div class="art-orbit orbit-two"></div>
+                    <div class="art-core"><span>✦</span></div>
+                    <span class="art-spark spark-one">✳</span>
+                    <span class="art-spark spark-two">✦</span>
+                    <span class="art-spark spark-three">·</span>
+                </div>
+            </section>
 
-        <section class="overview-grid" aria-label="Study overview">
-          <article class="overview-card">
-            <span class="overview-icon icon-courses" aria-hidden="true">▦</span>
-            <div><p>COURSES</p><strong id="overviewCourses">6</strong></div>
-            <span class="overview-caption">in your study plan</span>
-          </article>
-          <article class="overview-card">
-            <span class="overview-icon icon-sections" aria-hidden="true">▤</span>
-            <div><p>SECTIONS DONE</p><strong><span id="overviewSections">0</span> <small>/ <span id="overviewSectionsTotal">72</span></small></strong></div>
-            <span class="overview-caption">across all courses</span>
-          </article>
-          <article class="overview-card">
-            <span class="overview-icon icon-lectures" aria-hidden="true">▷</span>
-            <div><p>LECTURES DONE</p><strong><span id="overviewLectures">0</span> <small>/ <span id="overviewLecturesTotal">72</span></small></strong></div>
-            <span class="overview-caption">across all courses</span>
-          </article>
-          <article class="overview-card overview-progress">
-            <span class="overview-icon icon-progress" aria-hidden="true">↗</span>
-            <div><p>OVERALL PROGRESS</p><strong id="overviewProgress">0%</strong></div>
-            <div class="mini-progress" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="overallProgressBar"></span></div>
-          </article>
-        </section>
+            <section class="overview-grid" aria-label="Study overview">
+                <article class="overview-card">
+                    <span class="overview-icon icon-courses" aria-hidden="true">▦</span>
+                    <div>
+                        <p>COURSES</p><strong id="overviewCourses">6</strong></div>
+                    <span class="overview-caption">in your study plan</span>
+                </article>
+                <article class="overview-card">
+                    <span class="overview-icon icon-sections" aria-hidden="true">▤</span>
+                    <div>
+                        <p>SECTIONS DONE</p><strong><span id="overviewSections">0</span> <small>/ <span id="overviewSectionsTotal">72</span></small></strong></div>
+                    <span class="overview-caption">across all courses</span>
+                </article>
+                <article class="overview-card">
+                    <span class="overview-icon icon-lectures" aria-hidden="true">▷</span>
+                    <div>
+                        <p>LECTURES DONE</p><strong><span id="overviewLectures">0</span> <small>/ <span id="overviewLecturesTotal">72</span></small></strong></div>
+                    <span class="overview-caption">across all courses</span>
+                </article>
+                <article class="overview-card overview-progress">
+                    <span class="overview-icon icon-progress" aria-hidden="true">↗</span>
+                    <div>
+                        <p>OVERALL PROGRESS</p><strong id="overviewProgress">0%</strong></div>
+                    <div class="mini-progress" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="overallProgressBar"></span></div>
+                </article>
+            </section>
 
-        <section class="course-workspace" aria-labelledby="courseTitle">
-          <div class="course-heading">
-            <div class="course-heading-main">
-              <span class="course-emblem" id="courseEmblem" aria-hidden="true">✦</span>
-              <div>
-                <p class="course-code" id="courseCode">COURSE 01</p>
-                <h2 id="courseTitle">Creative Thinking</h2>
-                <p class="course-description" id="courseDescription">Track your learning, one item at a time.</p>
-              </div>
-            </div>
-            <div class="course-actions">
-              <div class="course-completion">
-                <div class="completion-copy"><span>COURSE COMPLETION</span><strong id="coursePercent">0%</strong></div>
-                <div class="course-progress" role="progressbar" aria-label="Course completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="courseProgressBar"></span></div>
-                <p id="courseCount">0 of 24 items complete</p>
-              </div>
-              <button class="delete-course-button" id="deleteCourseButton" type="button">
+            <section class="course-workspace" aria-labelledby="courseTitle">
+                <div class="course-heading">
+                    <div class="course-heading-main">
+                        <span class="course-emblem" id="courseEmblem" aria-hidden="true">✦</span>
+                        <div>
+                            <p class="course-code" id="courseCode">COURSE 01</p>
+                            <h2 id="courseTitle">Creative Thinking</h2>
+                            <p class="course-description" id="courseDescription">Track your learning, one item at a time.</p>
+                        </div>
+                    </div>
+                    <div class="course-actions">
+                        <div class="course-completion">
+                            <div class="completion-copy"><span>COURSE COMPLETION</span><strong id="coursePercent">0%</strong></div>
+                            <div class="course-progress" role="progressbar" aria-label="Course completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="courseProgressBar"></span></div>
+                            <p id="courseCount">0 of 24 items complete</p>
+                        </div>
+                        <button class="delete-course-button" id="deleteCourseButton" type="button">
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M8 3h4l1 3H7l1-3Zm-1 3 1 10h6l1-10M9 9v6M11 9v6"/></svg>
                 Delete course
               </button>
-            </div>
-          </div>
+                    </div>
+                </div>
 
-          <div class="task-grid">
-            <section class="task-panel" aria-labelledby="sectionsHeading">
-              <div class="panel-heading">
-                <span class="panel-icon section-icon" aria-hidden="true">▤</span>
-                <div><h3 id="sectionsHeading">Sections</h3><p>Work through the course units</p></div>
-                <span class="panel-count" id="sectionsCount">0 / 12</span>
-              </div>
-              <ol class="task-list" id="sectionsList" aria-label="Course sections"></ol>
+                <div class="task-grid">
+                    <section class="task-panel" aria-labelledby="sectionsHeading">
+                        <div class="panel-heading">
+                            <span class="panel-icon section-icon" aria-hidden="true">▤</span>
+                            <div>
+                                <h3 id="sectionsHeading">Sections</h3>
+                                <p>Work through the course units</p>
+                            </div>
+                            <span class="panel-count" id="sectionsCount">0 / 12</span>
+                        </div>
+                        <ol class="task-list" id="sectionsList" aria-label="Course sections"></ol>
+                    </section>
+
+                    <section class="task-panel" aria-labelledby="lecturesHeading">
+                        <div class="panel-heading">
+                            <span class="panel-icon lecture-icon" aria-hidden="true">▷</span>
+                            <div>
+                                <h3 id="lecturesHeading">Lectures</h3>
+                                <p>Mark each lecture as completed</p>
+                            </div>
+                            <span class="panel-count" id="lecturesCount">0 / 12</span>
+                        </div>
+                        <ol class="task-list" id="lecturesList" aria-label="Course lectures"></ol>
+                    </section>
+                </div>
             </section>
 
-            <section class="task-panel" aria-labelledby="lecturesHeading">
-              <div class="panel-heading">
-                <span class="panel-icon lecture-icon" aria-hidden="true">▷</span>
-                <div><h3 id="lecturesHeading">Lectures</h3><p>Mark each lecture as completed</p></div>
-                <span class="panel-count" id="lecturesCount">0 / 12</span>
-              </div>
-              <ol class="task-list" id="lecturesList" aria-label="Course lectures"></ol>
-            </section>
-          </div>
-        </section>
-
-        <footer class="main-footer">
-          <span>STUDYBOARD <span class="footer-divider">·</span> YOUR PROGRESS, YOUR PACE</span>
-          <span>Saved privately in this browser</span>
-        </footer>
-      </main>
+            <footer class="main-footer">
+                <span>Final's Nights <span class="footer-divider">·</span> Mohamed Bassem </span>
+                <span>Saved privately in this browser</span>
+            </footer>
+        </main>
     </div>
     <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation menu" hidden></button>
     <dialog class="course-dialog" id="courseDialog" aria-labelledby="courseDialogTitle">
-      <form class="course-dialog-form" id="courseForm">
-        <div class="dialog-heading">
-          <div>
-            <p class="eyebrow"><span class="eyebrow-line"></span>GROW YOUR STUDY PLAN</p>
-            <h2 id="courseDialogTitle">Add a course</h2>
-            <p>Create a course and its sections and lectures will be ready on both pages.</p>
-          </div>
-          <button class="dialog-close" id="cancelCourseDialog" type="button" aria-label="Close add course dialog">×</button>
-        </div>
-        <label class="form-field course-name-field">
+        <form class="course-dialog-form" id="courseForm">
+            <div class="dialog-heading">
+                <div>
+                    <p class="eyebrow"><span class="eyebrow-line"></span>GROW YOUR STUDY PLAN</p>
+                    <h2 id="courseDialogTitle">Add a course</h2>
+                    <p>Create a course and its sections and lectures will be ready on both pages.</p>
+                </div>
+                <button class="dialog-close" id="cancelCourseDialog" type="button" aria-label="Close add course dialog">×</button>
+            </div>
+            <label class="form-field course-name-field">
           <span>Course name</span>
           <input class="course-text-input" id="courseName" name="courseName" type="text" maxlength="60" placeholder="e.g. Database Systems" required>
         </label>
-        <div class="course-count-fields">
-          <label class="form-field">
+            <div class="course-count-fields">
+                <label class="form-field">
             <span>Number of sections</span>
             <input class="course-text-input" id="sectionCountInput" name="sectionCount" type="number" min="0" max="1000" step="1" value="12" required>
           </label>
-          <label class="form-field">
+                <label class="form-field">
             <span>Number of lectures</span>
             <input class="course-text-input" id="lectureCountInput" name="lectureCount" type="number" min="0" max="1000" step="1" value="12" required>
           </label>
-        </div>
-        <p class="course-form-hint">Use a whole number from 0 to 1,000 for each. At least one count must be greater than zero.</p>
-        <p class="course-form-status" id="courseFormStatus" role="status" aria-live="polite"></p>
-        <div class="dialog-actions">
-          <button class="reset-button" id="cancelCourseButton" type="button">Cancel</button>
-          <button class="workspace-button" type="submit">Save course</button>
-        </div>
-      </form>
+            </div>
+            <p class="course-form-hint">Use a whole number from 0 to 1,000 for each. At least one count must be greater than zero.</p>
+            <p class="course-form-status" id="courseFormStatus" role="status" aria-live="polite"></p>
+            <div class="dialog-actions">
+                <button class="reset-button" id="cancelCourseButton" type="button">Cancel</button>
+                <button class="workspace-button" type="submit">Save course</button>
+            </div>
+        </form>
     </dialog>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  </body>
+</body>
+
 </html>

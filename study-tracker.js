@@ -59,6 +59,8 @@ courseDialog.addEventListener("close", () => {
 courseNav.addEventListener("click", handleCourseSelection);
 sectionsList.addEventListener("change", handleTaskChange);
 lecturesList.addEventListener("change", handleTaskChange);
+sectionsList.addEventListener("input", handleTaskNameChange);
+lecturesList.addEventListener("input", handleTaskNameChange);
 
 courseSearch.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
@@ -148,8 +150,10 @@ function countCompleted(items) {
 
 function getSubjectProgress(subjectId) {
   if (!progress[subjectId]) {
-    progress[subjectId] = { sections: {}, lectures: {} };
+    progress[subjectId] = { sections: {}, lectures: {}, sectionNames: {}, lectureNames: {} };
   }
+  progress[subjectId].sectionNames ??= {};
+  progress[subjectId].lectureNames ??= {};
   return progress[subjectId];
 }
 
@@ -216,6 +220,7 @@ function renderCourseNav() {
 
 function renderTaskList(container, course, kind, label) {
   const saved = getSubjectProgress(course.id)[kind];
+  const names = getSubjectProgress(course.id)[kind === "sections" ? "sectionNames" : "lectureNames"];
   const itemCount = kind === "sections" ? course.sectionCount : course.lectureCount;
   const fragment = document.createDocumentFragment();
 
@@ -235,9 +240,19 @@ function renderTaskList(container, course, kind, label) {
     checkbox.dataset.item = itemId;
     checkbox.setAttribute("aria-label", `${label} ${number}`);
 
-    const name = makeElement("span", "task-name", `${label} ${String(number).padStart(2, "0")}`);
+    const nameWrap = makeElement("span", "task-name-wrap");
+    const name = makeElement("input", "task-name");
+    name.type = "text";
+    name.maxLength = 80;
+    name.value = names[itemId] ?? "";
+    name.placeholder = `${label} name`;
+    name.dataset.subject = course.id;
+    name.dataset.kind = kind;
+    name.dataset.item = itemId;
+    name.setAttribute("aria-label", `Name for ${label} ${number}`);
+    nameWrap.append(name);
     const index = makeElement("span", "task-number", `${String(number).padStart(2, "0")}`);
-    itemLabel.append(checkbox, name, index);
+    itemLabel.append(checkbox, nameWrap, index);
     item.append(itemLabel);
     fragment.append(item);
   }
@@ -251,6 +266,31 @@ function handleCourseSelection(event) {
 
   activeSubjectId = button.dataset.subject;
   render();
+}
+
+function handleTaskNameChange(event) {
+  const input = event.target;
+  if (!(input instanceof HTMLInputElement) || input.type !== "text" || !input.dataset.item) return;
+
+  const { subject, kind, item } = input.dataset;
+  const course = courses.find((entry) => entry.id === subject);
+  const numberMatch = /^item-(\d+)$/.exec(item ?? "");
+  const number = numberMatch ? Number(numberMatch[1]) : 0;
+  const maximum = kind === "sections" ? course?.sectionCount : course?.lectureCount;
+  if (!course || !["sections", "lectures"].includes(kind)
+      || !Number.isInteger(number) || number < 1 || number > maximum) {
+    return;
+  }
+
+  const saved = getSubjectProgress(subject);
+  const namesKey = kind === "sections" ? "sectionNames" : "lectureNames";
+  const name = input.value.trim().slice(0, 80);
+  if (name) {
+    saved[namesKey][item] = name;
+  } else {
+    delete saved[namesKey][item];
+  }
+  persistProgress();
 }
 
 function handleTaskChange(event) {
@@ -336,7 +376,25 @@ function resetProgress() {
 
 function updateProgressUI() {
   const subject = courses.find((course) => course.id === activeSubjectId);
-  if (!subject) return;
+  if (!subject) {
+    const overall = getOverallCounts();
+    document.querySelector("#sectionsCount").textContent = "0 / 0";
+    document.querySelector("#lecturesCount").textContent = "0 / 0";
+    document.querySelector("#coursePercent").textContent = "0%";
+    document.querySelector("#courseCount").textContent = "0 of 0 items complete";
+    document.querySelector("#courseProgressBar").style.width = "0%";
+    document.querySelector("#overviewCourses").textContent = "0";
+    document.querySelector("#courseTotal").textContent = "00";
+    document.querySelector("#overviewSections").textContent = "0";
+    document.querySelector("#overviewSectionsTotal").textContent = "0";
+    document.querySelector("#overviewLectures").textContent = "0";
+    document.querySelector("#overviewLecturesTotal").textContent = "0";
+    document.querySelector("#overviewProgress").textContent = "0%";
+    document.querySelector("#overallProgressBar").style.width = "0%";
+    document.querySelector("#overallProgressBar").parentElement.setAttribute("aria-valuenow", "0");
+    document.querySelector("#courseProgressBar").parentElement.setAttribute("aria-valuenow", "0");
+    return;
+  }
   const counts = getCounts(activeSubjectId);
   const overall = getOverallCounts();
   const totalDone = overall.sections + overall.lectures;
@@ -367,8 +425,21 @@ function updateProgressUI() {
 
 function render() {
   const course = courses.find((item) => item.id === activeSubjectId) ?? courses[0];
-  if (!course) return;
+  if (!course) {
+    activeSubjectId = "";
+    renderCourseNav();
+    document.querySelector("#deleteCourseButton").disabled = true;
+    sectionsList.replaceChildren(makeElement("li", "empty-plan", "No sections yet. Add a course to get started."));
+    lecturesList.replaceChildren(makeElement("li", "empty-plan", "No lectures yet. Add a course to get started."));
+    document.querySelector("#courseCode").textContent = "MY STUDY PLAN";
+    document.querySelector("#courseTitle").textContent = "No courses yet";
+    document.querySelector("#courseDescription").textContent = "Use Add course to create your first course.";
+    document.querySelector("#courseEmblem").textContent = "+";
+    updateProgressUI();
+    return;
+  }
   activeSubjectId = course.id;
+  document.querySelector("#deleteCourseButton").disabled = false;
 
   renderCourseNav();
   document.querySelector("#courseCode").textContent = course.code;

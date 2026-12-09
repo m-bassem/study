@@ -4,68 +4,7 @@ export const DELETED_COURSES_STORAGE_KEY = "studyboard-deleted-courses-v1";
 export const WORKSPACE_STORAGE_KEY = "studyboard-workspace-v1";
 export const MAX_COURSE_ITEMS = 1000;
 
-export const DEFAULT_COURSES = [
-  {
-    id: "creative-thinking",
-    name: "Creative Thinking",
-    shortName: "Creative Thinking",
-    code: "COURSE 01",
-    icon: "✳",
-    description: "Explore ideas, challenge assumptions, and build creative habits.",
-    sectionCount: 12,
-    lectureCount: 12,
-  },
-  {
-    id: "parallel-processing",
-    name: "Parallel Processing",
-    shortName: "Parallel Processing",
-    code: "COURSE 02",
-    icon: "Ⅱ",
-    description: "Keep your parallel processing sections and lectures in sync.",
-    sectionCount: 12,
-    lectureCount: 12,
-  },
-  {
-    id: "multimedia",
-    name: "Multimedia",
-    shortName: "Multimedia",
-    code: "COURSE 03",
-    icon: "◈",
-    description: "Track your multimedia course from the first section to the last lecture.",
-    sectionCount: 12,
-    lectureCount: 12,
-  },
-  {
-    id: "programming-2",
-    name: "Programming 2",
-    shortName: "Programming 2",
-    code: "COURSE 04",
-    icon: "{ }",
-    description: "Build steady momentum through Programming 2.",
-    sectionCount: 12,
-    lectureCount: 12,
-  },
-  {
-    id: "web-technology",
-    name: "Web Technology",
-    shortName: "Web Technology",
-    code: "COURSE 05",
-    icon: "⌘",
-    description: "Follow your Web Technology learning plan one item at a time.",
-    sectionCount: 12,
-    lectureCount: 12,
-  },
-  {
-    id: "operations-research",
-    name: "Operations Research (OR)",
-    shortName: "Operations Research",
-    code: "COURSE 06",
-    icon: "∑",
-    description: "Stay on top of every Operations Research section and lecture.",
-    sectionCount: 12,
-    lectureCount: 12,
-  },
-];
+export const DEFAULT_COURSES = [];
 
 export function readCourses() {
   const customCourses = readCustomCourses();
@@ -175,6 +114,8 @@ export function readStudyProgress(courses = readCourses()) {
       {
         sections: normalizeChecks(savedCourse?.sections, course.sectionCount),
         lectures: normalizeChecks(savedCourse?.lectures, course.lectureCount),
+        sectionNames: normalizeNames(savedCourse?.sectionNames, course.sectionCount),
+        lectureNames: normalizeNames(savedCourse?.lectureNames, course.lectureCount),
       },
     ];
   }));
@@ -241,5 +182,20 @@ function normalizeChecks(value, itemCount) {
       const number = Number(match[1]);
       return number >= 1 && number <= itemCount && checked === true;
     }),
+  );
+}
+
+function normalizeNames(value, itemCount) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+
+  return Object.fromEntries(
+    Object.entries(value).filter(([itemId, name]) => {
+      const match = /^item-(\d+)$/.exec(itemId);
+      if (!match) return false;
+      const number = Number(match[1]);
+      return number >= 1 && number <= itemCount
+        && typeof name === "string"
+        && name.trim().length <= 80;
+    }).map(([itemId, name]) => [itemId, name.trim()]),
   );
 }

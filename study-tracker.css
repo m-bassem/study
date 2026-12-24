@@ -2429,3 +2429,373 @@ body {
         transform: translate(-50%, -50%) rotate(-18deg) scale(1.035);
     }
 }
+
+/* Black and phosphor-green visual refresh */
+:root {
+    color-scheme: dark;
+    --ink: #f1fff0;
+    --muted: #9ab09a;
+    --line: #18371a;
+    --purple: #39ff14;
+    --purple-light: #102411;
+    --green: #39ff14;
+    --surface-0: #030504;
+    --surface-1: #080c09;
+    --surface-2: #0c120d;
+    --surface-3: #111a12;
+    --surface-hover: #142116;
+    --border: rgb(57 255 20 / 18%);
+    --border-strong: rgb(57 255 20 / 48%);
+    --text: #efffef;
+    --text-soft: #c3dec2;
+    --text-muted: #8ca58b;
+    --accent: #39ff14;
+    --accent-strong: #8aff75;
+    --accent-soft: rgb(57 255 20 / 10%);
+    --beige: #39ff14;
+    --success: #39ff14;
+    --warning: #39ff14;
+    --danger: #39ff14;
+    --olive: #39ff14;
+}
+
+html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+}
+
+body {
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at 82% 4%, rgb(57 255 20 / 11%), transparent 32rem),
+        radial-gradient(ellipse at 4% 92%, rgb(57 255 20 / 6%), transparent 28rem),
+        #030504;
+    background-size: 130% 130%;
+    animation: phosphor-ambience 18s ease-in-out infinite alternate;
+}
+
+.sidebar {
+    background:
+        linear-gradient(180deg, rgb(57 255 20 / 4%), transparent 36%),
+        #050806;
+    border-color: var(--border);
+    box-shadow: 12px 0 42px rgb(0 0 0 / 55%), inset -1px 0 rgb(57 255 20 / 8%);
+}
+
+.brand-mark,
+.brand-mark svg,
+.brand small,
+.nav-heading,
+.sidebar-nav-link,
+.course-mini-count,
+.sidebar-note p,
+.sidebar-footer,
+.search-box input::placeholder,
+.course-name {
+    color: var(--text-muted);
+}
+
+.primary-nav,
+.sidebar-footer,
+.topbar,
+.course-heading,
+.main-footer,
+.dialog-heading,
+.workspace-card-heading {
+    border-color: var(--border);
+}
+
+.sidebar-nav-link:hover,
+.sidebar-nav-link.is-current,
+.course-link[aria-pressed="true"] {
+    color: var(--text);
+    background: linear-gradient(100deg, rgb(57 255 20 / 16%), rgb(57 255 20 / 4%));
+    border-color: var(--border);
+    box-shadow: inset 3px 0 var(--accent), 0 0 22px rgb(57 255 20 / 8%);
+}
+
+.sidebar-nav-link.is-current > span,
+.course-link[aria-pressed="true"] .course-icon {
+    color: #030504;
+}
+
+.search-box,
+.course-total,
+.course-icon,
+.panel-count {
+    color: var(--text-soft);
+    background: rgb(57 255 20 / 5%);
+    border-color: var(--border);
+}
+
+.sidebar-note,
+.overview-card,
+.course-workspace,
+.workspace-card,
+.task-panel,
+.planned-item,
+.file-item,
+.course-dialog {
+    color: var(--text);
+    background:
+        linear-gradient(145deg, rgb(57 255 20 / 3%), transparent 48%),
+        var(--surface-1);
+    border-color: var(--border);
+    box-shadow: 0 14px 38px rgb(0 0 0 / 32%), inset 0 1px rgb(255 255 255 / 3%);
+}
+
+.page-intro {
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at 84% 48%, rgb(57 255 20 / 14%), transparent 19rem),
+        linear-gradient(125deg, #080c09, #0c130d 62%, #101a11);
+    border-color: var(--border);
+    box-shadow: 0 18px 48px rgb(0 0 0 / 36%), inset 0 1px rgb(57 255 20 / 14%);
+    animation: phosphor-glow 5s ease-in-out infinite alternate, rise-in .7s both;
+}
+
+.page-intro h1,
+.page-intro h1 span,
+.eyebrow,
+.dialog-heading h2,
+.overview-card strong,
+.course-heading h2,
+.panel-heading h3,
+.workspace-card-heading h2,
+.task-name,
+.planned-title,
+.file-name {
+    color: var(--text);
+}
+
+.page-intro h1 span,
+.eyebrow,
+.completion-copy strong,
+.workspace-date,
+.file-picker-trigger {
+    color: var(--accent-strong);
+    text-shadow: 0 0 18px rgb(57 255 20 / 28%);
+}
+
+.eyebrow-line,
+.mini-progress span,
+.course-progress span {
+    background: linear-gradient(90deg, #24c900, #8aff75, #39ff14);
+    box-shadow: 0 0 14px rgb(57 255 20 / 40%);
+}
+
+.art-orbit {
+    border-color: rgb(57 255 20 / 35%);
+    box-shadow: 0 0 22px rgb(57 255 20 / 8%);
+}
+
+.art-core,
+.course-emblem {
+    color: #030504;
+    background: radial-gradient(circle at 30% 25%, #b1ffa4, #39ff14 68%, #20b900);
+    border-color: #152717;
+    box-shadow: 0 0 20px rgb(57 255 20 / 42%), 0 0 58px rgb(57 255 20 / 18%);
+    animation: phosphor-pulse 3s ease-in-out infinite;
+}
+
+.spark-one,
+.spark-two,
+.spark-three,
+.note-icon,
+.icon-courses,
+.icon-sections,
+.icon-lectures,
+.icon-progress,
+.section-icon,
+.panel-icon.section-icon,
+.panel-icon.lecture-icon,
+.file-icon,
+.file-drop-icon {
+    color: var(--accent);
+    background-color: rgb(57 255 20 / 9%);
+}
+
+.overview-card,
+.course-workspace,
+.workspace-card,
+.task-panel,
+.planned-item,
+.file-item,
+.sidebar-note,
+.menu-toggle,
+.reset-button,
+.dialog-close,
+.add-course-button,
+.workspace-button,
+.course-link,
+.sidebar-nav-link,
+.file-picker-trigger {
+    transition:
+        color .2s ease,
+        background-color .25s ease,
+        border-color .25s ease,
+        box-shadow .3s ease,
+        transform .3s cubic-bezier(.2, .8, .2, 1);
+}
+
+.overview-card:hover,
+.course-workspace:hover,
+.workspace-card:hover,
+.task-panel:hover,
+.planned-item:hover,
+.file-item:hover {
+    border-color: var(--border-strong);
+    box-shadow: 0 18px 44px rgb(0 0 0 / 42%), 0 0 26px rgb(57 255 20 / 9%);
+    transform: translateY(-4px);
+}
+
+.add-course-button,
+.workspace-button {
+    color: #030504;
+    background: linear-gradient(120deg, #9aff86, #39ff14 52%, #20d900);
+    border: 1px solid #8aff75;
+    box-shadow: 0 0 18px rgb(57 255 20 / 25%), inset 0 1px rgb(255 255 255 / 35%);
+    transition: transform .2s ease, box-shadow .25s ease, filter .25s ease;
+}
+
+.add-course-button:hover,
+.workspace-button:hover {
+    color: #000;
+    background: linear-gradient(120deg, #b5ffa8, #64ff45 52%, #39ff14);
+    border-color: #b5ffa8;
+    box-shadow: 0 0 24px rgb(57 255 20 / 48%), 0 8px 26px rgb(0 0 0 / 35%);
+    filter: brightness(1.08);
+    transform: translateY(-2px) scale(1.02);
+}
+
+.menu-toggle:hover,
+.reset-button:hover,
+.dialog-close:hover,
+.remove-plan-item:hover,
+.file-remove:hover,
+.file-picker-trigger:hover {
+    color: var(--accent-strong);
+    background: rgb(57 255 20 / 10%);
+    border-color: var(--border-strong);
+    box-shadow: 0 0 18px rgb(57 255 20 / 10%);
+}
+
+.course-text-input,
+.select-control,
+.task-name,
+.search-box input,
+.plan-form,
+.empty-plan {
+    color: var(--text);
+    background-color: var(--surface-2);
+    border-color: var(--border);
+}
+
+.file-dropzone {
+    color: var(--text);
+    background:
+        radial-gradient(circle at 50% 20%, rgb(57 255 20 / 6%), transparent 58%),
+        var(--surface-2);
+    border-color: var(--border-strong);
+}
+
+.task-label:hover {
+    background: rgb(57 255 20 / 7%);
+}
+
+.task-label:has(.task-checkbox:checked) {
+    color: var(--text-muted);
+}
+
+.task-label:has(.task-checkbox:checked) .task-name {
+    text-decoration-color: var(--accent);
+}
+
+.course-text-input:focus-visible,
+.select-control:focus-visible,
+.task-name:focus-visible,
+.search-box:focus-within,
+.file-dropzone:focus-within,
+.file-picker:focus-visible + .file-picker-trigger {
+    border-color: var(--accent);
+    outline: 2px solid rgb(57 255 20 / 34%);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px rgb(57 255 20 / 7%), 0 0 20px rgb(57 255 20 / 12%);
+}
+
+.file-dropzone.is-dragging {
+    background: rgb(57 255 20 / 9%);
+    border-color: var(--accent);
+    box-shadow: inset 0 0 34px rgb(57 255 20 / 8%), 0 0 24px rgb(57 255 20 / 12%);
+}
+
+.local-indicator,
+.save-dot {
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgb(57 255 20 / 12%), 0 0 16px rgb(57 255 20 / 58%);
+}
+
+.toast {
+    color: #030504;
+    background: linear-gradient(120deg, #b5ffa8, #39ff14);
+    border-color: var(--accent-strong);
+    box-shadow: 0 14px 42px rgb(0 0 0 / 45%), 0 0 28px rgb(57 255 20 / 25%);
+}
+
+.toast.is-error,
+.save-status.is-error,
+.course-form-status.is-error,
+.plan-status.is-error,
+.file-status.is-error {
+    color: var(--accent-strong);
+    background-color: #081009;
+    border-color: var(--border-strong);
+}
+
+::selection {
+    color: #030504;
+    background: var(--accent);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+@keyframes phosphor-ambience {
+    from { background-position: 0% 0%, 100% 100%, 0 0; }
+    to { background-position: 18% 8%, 82% 92%, 0 0; }
+}
+
+@keyframes phosphor-glow {
+    from { box-shadow: 0 18px 48px rgb(0 0 0 / 36%), 0 0 18px rgb(57 255 20 / 5%); }
+    to { box-shadow: 0 18px 48px rgb(0 0 0 / 36%), 0 0 34px rgb(57 255 20 / 15%); }
+}
+
+@keyframes phosphor-pulse {
+    0%, 100% { filter: drop-shadow(0 0 0 rgb(57 255 20 / 0%)); }
+    50% { filter: drop-shadow(0 0 9px rgb(57 255 20 / 35%)); }
+}
+
+@keyframes rise-in {
+    from { opacity: 0; filter: blur(4px); }
+    to { opacity: 1; filter: blur(0); }
+}
+
+.overview-card {
+    animation: rise-in .55s both;
+}
+
+.overview-card:nth-child(2) { animation-delay: .07s; }
+.overview-card:nth-child(3) { animation-delay: .14s; }
+.overview-card:nth-child(4) { animation-delay: .21s; }
+
+@media (prefers-reduced-motion: reduce) {
+    body,
+    .page-intro,
+    .art-core,
+    .course-emblem,
+    .overview-card {
+        animation: none !important;
+    }
+}
